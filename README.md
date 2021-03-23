@@ -1,6 +1,6 @@
 # AntiPortals
 
-A forge mod to disable nether and portal.
+A forge mod to disable nether and end portal.
 
 ### Requirements
 
