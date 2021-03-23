@@ -20,12 +20,12 @@ jobs:
         with:
           name: AntiPortals
           path:  ./build/libs/*.jar
-      - name: Release
+      - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ github.ref }}
           release_name: Release ${{ github.ref }}
-          draft: true
+          draft: false
           files: |
             ./build/libs/*.jar
         env:
