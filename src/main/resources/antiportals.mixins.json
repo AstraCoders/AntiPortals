@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.brpacks.antiportals.mixins",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "antiportals.mixins.refmap.json",
+  "mixins": [
+    "MixinEndGatewayTileEntity",
+    "MixinEnderEye"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}
