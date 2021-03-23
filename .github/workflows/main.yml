@@ -16,7 +16,17 @@ jobs:
       - name: Build with Gradle
         run: chmod +x ./gradlew && ./gradlew build
       - name: Upload artifact
-        uses: actions/upload-artifact@v1.0.0
+        uses: actions/upload-artifact@v2
         with:
           name: AntiPortals
-          path:  ./build/libs/
+          path:  ./build/libs/*.jar
+      - name: Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref }}
+          release_name: Release ${{ github.ref }}
+          draft: true
+          files: |
+            ./build/libs/*.jar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
