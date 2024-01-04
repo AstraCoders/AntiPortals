@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.lucasmellof.antiportals.mixins",
+	"compatibilityLevel": "JAVA_8",
+	"refmap": "antiportals.refmap.json",
+	"mixins": [
+		"MixinEnderEye",
+		"MixinTheEndGatewayBlockEntity"
+	],
+	"client": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
