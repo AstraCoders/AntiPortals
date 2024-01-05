@@ -1,6 +1,9 @@
 package com.lucasmellof.antiportals.config;
 
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ForgeConfigSpec;
+
+import java.util.List;
 
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 04/01/2024
@@ -14,8 +17,9 @@ public class Config {
 	public final ForgeConfigSpec.ConfigValue<Boolean> antiEnd;
 	public final ForgeConfigSpec.ConfigValue<Boolean> antiEye;
 
-	public final ForgeConfigSpec.ConfigValue<Boolean> disableTeleportationToNether;
-	public final ForgeConfigSpec.ConfigValue<Boolean> disableTeleportationToEnd;
+	public final ForgeConfigSpec.ConfigValue<List<String>> blockedDimensions;
+
+	public final ForgeConfigSpec.ConfigValue<Boolean> shouldOPBypass;
 
 	public Config(ForgeConfigSpec.Builder builder) {
 		builder.push("Config");
@@ -30,13 +34,15 @@ public class Config {
 				               .comment("Change to 'true' if you want to disable Ender Eye to be thrown in the air")
 				               .define("AntiEye", false);
 
-		this.disableTeleportationToNether = builder
-				                                    .comment("Change to 'true' if you want to disable teleportation to Nether")
-				                                    .define("DisableTeleportationToNether", false);
+		this.blockedDimensions = builder
+				                         .comment("Add here the dimensions that you want to block. Example: 'minecraft:the_nether' or 'minecraft:the_end'")
+				                         .define("BlockedDimensions", List.of("example:dimension"));
 
-		this.disableTeleportationToEnd = builder
-				                                 .comment("Change to 'true' if you want to disable teleportation to End")
-				                                 .define("DisableTeleportationToEnd", false);
+		this.shouldOPBypass = builder
+				                      .comment("Change to 'true' if you want to OPs to bypass the mod")
+				                      .define("ShouldOPBypass", false);
+
+
 		builder.pop();
 	}
 }
