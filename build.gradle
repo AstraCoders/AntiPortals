@@ -138,6 +138,13 @@ repositories {
 	// flatDir {
 	//     dir 'libs'
 	// }
+
+	maven {
+		url "https://cursemaven.com"
+		content {
+			includeGroup "curse.maven"
+		}
+	}
 }
 
 dependencies {
@@ -162,7 +169,7 @@ dependencies {
 	// For more info:
 	// http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
 	// http://www.gradle.org/docs/current/userguide/dependency_management.html
-
+	implementation fg.deobf("curse.maven:endremastered-404183:4608030")
 	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 

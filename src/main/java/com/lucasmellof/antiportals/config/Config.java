@@ -13,13 +13,14 @@ public class Config {
 	public static final Config CONFIG = new Config(BUILDER);
 	public static final ForgeConfigSpec spec = BUILDER.build();
 
-	public final ForgeConfigSpec.ConfigValue<Boolean> antiNether;
-	public final ForgeConfigSpec.ConfigValue<Boolean> antiEnd;
-	public final ForgeConfigSpec.ConfigValue<Boolean> antiEye;
+	public final ForgeConfigSpec.BooleanValue antiNether;
+	public final ForgeConfigSpec.BooleanValue antiEnd;
+	public final ForgeConfigSpec.BooleanValue antiEye;
 
 	public final ForgeConfigSpec.ConfigValue<List<String>> blockedDimensions;
 
-	public final ForgeConfigSpec.ConfigValue<Boolean> shouldOPBypass;
+	public final ForgeConfigSpec.BooleanValue shouldOPBypass;
+	public final ForgeConfigSpec.BooleanValue disableEndRemasteredEye;
 
 	public Config(ForgeConfigSpec.Builder builder) {
 		builder.push("Config");
@@ -42,7 +43,9 @@ public class Config {
 				                      .comment("Change to 'true' if you want to OPs to bypass the mod")
 				                      .define("ShouldOPBypass", false);
 
-
+		this.disableEndRemasteredEye = builder
+				                                 .comment("Change to 'true' if you want to disable the End Remastered Eye")
+				                                 .define("DisableEndRemasteredEye", false);
 		builder.pop();
 	}
 }

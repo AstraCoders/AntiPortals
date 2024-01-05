@@ -34,7 +34,5 @@ public class MixinEnderEye {
 			AntiPortals.LOGGER.debug("Someone tried to use ender eye in " + playerIn.position());
 			cir.setReturnValue(InteractionResultHolder.pass(itemstack));
 		}
-
-
 	}
 }
