@@ -1,4 +1,4 @@
-package com.lucasmellof.antiportals.mixins.mods.enderm;
+package com.lucasmellof.antiportals.mixins.mods.endrem;
 
 import com.lucasmellof.antiportals.config.Config;
 import com.teamremastered.endrem.items.EREnderEye;

@@ -7,7 +7,7 @@
 	"mixins": [
 		"MixinEnderEye",
 		"MixinTheEndGatewayBlockEntity",
-		"mods.enderm.MixinEREnderEye"
+		"mods.endrem.MixinEREnderEye"
 	],
 	"client": [
 	],
