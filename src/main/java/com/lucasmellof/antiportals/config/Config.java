@@ -1,6 +1,5 @@
 package com.lucasmellof.antiportals.config;
 
-import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.List;
@@ -17,7 +16,7 @@ public class Config {
 	public final ForgeConfigSpec.BooleanValue antiEnd;
 	public final ForgeConfigSpec.BooleanValue antiEye;
 
-	public final ForgeConfigSpec.ConfigValue<List<String>> blockedDimensions;
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> blockedDimensions;
 
 	public final ForgeConfigSpec.BooleanValue shouldOPBypass;
 	public final ForgeConfigSpec.BooleanValue disableEndRemasteredEye;
@@ -37,7 +36,7 @@ public class Config {
 
 		this.blockedDimensions = builder
 				                         .comment("Add here the dimensions that you want to block. Example: 'minecraft:the_nether' or 'minecraft:the_end'")
-				                         .define("BlockedDimensions", List.of("example:dimension"));
+                                         .defineList("BlockedDimensions", List.of("example:dimension"), o -> o instanceof String);
 
 		this.shouldOPBypass = builder
 				                      .comment("Change to 'true' if you want to OPs to bypass the mod")
