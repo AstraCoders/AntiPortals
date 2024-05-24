@@ -2,6 +2,8 @@ package com.lucasmellof.antiportals.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
+import java.util.List;
+
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 04/01/2024
  */
@@ -10,12 +12,14 @@ public class Config {
 	public static final Config CONFIG = new Config(BUILDER);
 	public static final ForgeConfigSpec spec = BUILDER.build();
 
-	public final ForgeConfigSpec.ConfigValue<Boolean> antiNether;
-	public final ForgeConfigSpec.ConfigValue<Boolean> antiEnd;
-	public final ForgeConfigSpec.ConfigValue<Boolean> antiEye;
+	public final ForgeConfigSpec.BooleanValue antiNether;
+	public final ForgeConfigSpec.BooleanValue antiEnd;
+	public final ForgeConfigSpec.BooleanValue antiEye;
 
-	public final ForgeConfigSpec.ConfigValue<Boolean> disableTeleportationToNether;
-	public final ForgeConfigSpec.ConfigValue<Boolean> disableTeleportationToEnd;
+	public final ForgeConfigSpec.ConfigValue<List<? extends String>> blockedDimensions;
+
+	public final ForgeConfigSpec.BooleanValue shouldOPBypass;
+	public final ForgeConfigSpec.BooleanValue disableEndRemasteredEye;
 
 	public Config(ForgeConfigSpec.Builder builder) {
 		builder.push("Config");
@@ -30,13 +34,17 @@ public class Config {
 				               .comment("Change to 'true' if you want to disable Ender Eye to be thrown in the air")
 				               .define("AntiEye", false);
 
-		this.disableTeleportationToNether = builder
-				                                    .comment("Change to 'true' if you want to disable teleportation to Nether")
-				                                    .define("DisableTeleportationToNether", false);
+		this.blockedDimensions = builder
+				                         .comment("Add here the dimensions that you want to block. Example: 'minecraft:the_nether' or 'minecraft:the_end'")
+				                         .defineList("BlockedDimensions", List.of("example:dimension"), o -> o instanceof String);
 
-		this.disableTeleportationToEnd = builder
-				                                 .comment("Change to 'true' if you want to disable teleportation to End")
-				                                 .define("DisableTeleportationToEnd", false);
+		this.shouldOPBypass = builder
+				                      .comment("Change to 'true' if you want to OPs to bypass the mod")
+				                      .define("ShouldOPBypass", false);
+
+		this.disableEndRemasteredEye = builder
+				                               .comment("Change to 'true' if you want to disable the End Remastered Eye")
+				                               .define("DisableEndRemasteredEye", false);
 		builder.pop();
 	}
 }

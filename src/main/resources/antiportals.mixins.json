@@ -6,11 +6,13 @@
 	"refmap": "antiportals.refmap.json",
 	"mixins": [
 		"MixinEnderEye",
-		"MixinTheEndGatewayBlockEntity"
+		"MixinTheEndGatewayBlockEntity",
+		"mods.enderm.MixinEREnderEye"
 	],
 	"client": [
 	],
 	"injectors": {
 		"defaultRequire": 1
-	}
+	},
+	"plugin": "com.lucasmellof.antiportals.AntiPortalsMixinPlugin"
 }

@@ -21,13 +21,12 @@ public class EventCore {
 
 	@SubscribeEvent
 	public void onTeleport(EntityTravelToDimensionEvent event) {
-		if (Config.CONFIG.disableTeleportationToNether.get() && event.getDimension().equals(Level.NETHER)) {
-			AntiPortals.LOGGER.debug("Someone tried to teleport to Nether");
-			event.setCanceled(true);
+		if (!Config.CONFIG.blockedDimensions.get().contains(event.getDimension().location().toString())) {
+			return;
 		}
-		if (Config.CONFIG.disableTeleportationToEnd.get() && event.getDimension().equals(Level.END)) {
-			AntiPortals.LOGGER.debug("Someone tried to teleport to End");
-			event.setCanceled(true);
+		if (Config.CONFIG.shouldOPBypass.get() && event.getEntity().hasPermissions(4)) {
+			return;
 		}
+		event.setCanceled(true);
 	}
 }
