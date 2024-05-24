@@ -1,14 +1,18 @@
 {
   "required": true,
-  "package": "com.brpacks.antiportals.mixins",
+  "minVersion": "0.8",
+  "package": "com.lucasmellof.antiportals.mixins",
   "compatibilityLevel": "JAVA_8",
-  "refmap": "antiportals.mixins.refmap.json",
+  "refmap": "antiportals.refmap.json",
   "mixins": [
+    "MixinEnderEye",
     "MixinEndGatewayTileEntity",
-    "MixinEnderEye"
+    "mods.endrem.MixinEREnderEye"
+  ],
+  "client": [
   ],
   "injectors": {
     "defaultRequire": 1
   },
-  "minVersion": "0.8"
+  "plugin": "com.lucasmellof.antiportals.AntiPortalsMixinPlugin"
 }

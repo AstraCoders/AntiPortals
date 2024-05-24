@@ -1,6 +1,6 @@
-package com.brpacks.antiportals.mixins;
+package com.lucasmellof.antiportals.mixins;
 
-import com.brpacks.antiportals.config.Config;
+import com.lucasmellof.antiportals.config.Config;
 import net.minecraft.entity.Entity;
 import net.minecraft.tileentity.EndGatewayTileEntity;
 import org.spongepowered.asm.mixin.Mixin;

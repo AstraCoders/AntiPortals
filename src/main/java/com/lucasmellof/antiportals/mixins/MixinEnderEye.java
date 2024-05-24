@@ -1,7 +1,7 @@
-package com.brpacks.antiportals.mixins;
+package com.lucasmellof.antiportals.mixins;
 
-import com.brpacks.antiportals.AntiPortals;
-import com.brpacks.antiportals.config.Config;
+import com.lucasmellof.antiportals.AntiPortals;
+import com.lucasmellof.antiportals.config.Config;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.EnderEyeItem;
 import net.minecraft.item.ItemStack;
@@ -13,7 +13,6 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /*
@@ -23,18 +22,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class MixinEnderEye {
     @Inject(method = "onItemUse", at = @At(value = "HEAD", remap = false), cancellable = true)
     public void onItemUse(ItemUseContext context, CallbackInfoReturnable<ActionResultType> cir) {
-        if(Config.CONFIG.antiEnd.get()) {
-            AntiPortals.getInstance().getLogger().debug("Someone tried to create end portal at " + context.getPos().toString());
+        if (Config.CONFIG.antiEnd.get()) {
+            AntiPortals.LOGGER.debug(
+                    "Someone tried to create end portal at {}", context.getPos().toString());
             cir.setReturnValue(ActionResultType.PASS);
         }
     }
+
     @Inject(method = "onItemRightClick", at = @At(value = "HEAD", remap = false), cancellable = true)
-    public void onItemUse(World worldIn, PlayerEntity playerIn, Hand handIn, CallbackInfoReturnable<ActionResult<ItemStack>> cir) {
+    public void onItemUse(
+            World worldIn, PlayerEntity playerIn, Hand handIn, CallbackInfoReturnable<ActionResult<ItemStack>> cir) {
         ItemStack itemstack = playerIn.getHeldItem(handIn);
-        if(Config.CONFIG.antiEye.get()) {
-            AntiPortals.getInstance().getLogger().debug("Someone tried to use ender eye in " + playerIn.getPosition().toString());
+        if (Config.CONFIG.antiEye.get()) {
+            AntiPortals.LOGGER.debug(
+                    "Someone tried to use ender eye in {}",
+                    playerIn.getPosition().toString());
             cir.setReturnValue(ActionResult.resultPass(itemstack));
         }
     }
-
 }
