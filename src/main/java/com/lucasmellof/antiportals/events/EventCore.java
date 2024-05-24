@@ -2,15 +2,9 @@ package com.lucasmellof.antiportals.events;
 
 import com.lucasmellof.antiportals.AntiPortals;
 import com.lucasmellof.antiportals.config.Config;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.phys.shapes.BooleanOp;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-
-import java.util.stream.Stream;
 
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 04/01/2024
