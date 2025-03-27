@@ -13,14 +13,13 @@ public class Config {
 	public static final ModConfigSpec SPEC = BUILDER.build();
 
 	public final ModConfigSpec.BooleanValue antiNether;
-	public final ModConfigSpec.BooleanValue antiNetherPortal;
 	public final ModConfigSpec.BooleanValue antiEnd;
 	public final ModConfigSpec.BooleanValue antiEye;
 
 	public final ModConfigSpec.ConfigValue<List<? extends String>> blockedDimensions;
 
 	public final ModConfigSpec.BooleanValue shouldOPBypass;
-	public final ModConfigSpec.BooleanValue disableEndRemasteredEye;
+	public final ModConfigSpec.BooleanValue disablePortalCreation;
 
 	public Config(ModConfigSpec.Builder builder) {
 		builder.push("Config");
@@ -28,9 +27,9 @@ public class Config {
 								  .comment("Change to 'false' if you want to reactivate Nether Portals")
 								  .define("AntiNether", true);
 
-		this.antiNetherPortal = builder
-										.comment("Change to 'true' if you want to disable Nether Portals to be created")
-										.define("AntiNetherPortal", false);
+		this.disablePortalCreation = builder
+											 .comment("Change to 'true' if you want to disable the creation of portals")
+											 .define("DisablePortalCreation", false);
 
 		this.antiEnd = builder
 							   .comment("Change to 'false' if you want to reactivate End Portals")
@@ -46,10 +45,6 @@ public class Config {
 		this.shouldOPBypass = builder
 									  .comment("Change to 'true' if you want to OPs to bypass the mod")
 									  .define("ShouldOPBypass", false);
-
-		this.disableEndRemasteredEye = builder
-											   .comment("Change to 'true' if you want to disable the End Remastered Eye")
-											   .define("DisableEndRemasteredEye", false);
 		builder.pop();
 	}
 }

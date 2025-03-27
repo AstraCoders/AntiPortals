@@ -12,14 +12,15 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 @EventBusSubscriber(modid = Constants.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public class EventCore {
 	@SubscribeEvent
-	public void onNetherPortal(BlockEvent.PortalSpawnEvent e) {
+	static void onNetherPortal(BlockEvent.PortalSpawnEvent e) {
 		if (Services.PLATFORM.isNetherEnabled()) {
 			return;
-		}e.setCanceled(true);
+		}
+		e.setCanceled(true);
 	}
 
 	@SubscribeEvent
-	public void onTeleport(EntityTravelToDimensionEvent event) {
+	static void onTeleport(EntityTravelToDimensionEvent event) {
 		if (Config.CONFIG.shouldOPBypass.get() && event.getEntity().hasPermissions(4)) {
 			return;
 		}

@@ -3,7 +3,6 @@ plugins {
     id 'fabric-loom'
 }
 repositories {
-
     maven { url 'https://maven.wispforest.io' }
     maven {
         name = "Terraformers"
@@ -54,4 +53,8 @@ loom {
             runDir('runs/server')
         }
     }
+}
+
+jar {
+    destinationDirectory = rootDir.toPath().resolve("build/libs").toFile()
 }

@@ -46,4 +46,9 @@ public class ForgePlatformHelper implements IPlatformHelper {
 	public boolean shouldOPsBypassDimension() {
 		return Config.CONFIG.shouldOPBypass.get();
 	}
+
+	@Override
+	public boolean isPortalCreationDisabled() {
+		return Config.CONFIG.disablePortalCreation.get();
+	}
 }

@@ -23,6 +23,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MixinEnderEye {
 	@Inject(method = "useOn", at = @At(value = "HEAD", remap = false), cancellable = true)
 	public void onItemUse(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
+		if (Services.PLATFORM.shouldOPsBypassDimension() && context.getPlayer().hasPermissions(4)) {
+			return;
+		}
 		if(Services.PLATFORM.isEndEnabled()) {
 			Constants.LOG.debug("Someone tried to create end portal at {}", context.getClickedPos());
 			cir.setReturnValue(InteractionResult.PASS);
@@ -30,6 +33,9 @@ public abstract class MixinEnderEye {
 	}
 	@Inject(method = "use", at = @At(value = "HEAD", remap = false), cancellable = true)
 	public void onItemUse(Level worldIn, Player playerIn, InteractionHand handIn, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
+		if (Services.PLATFORM.shouldOPsBypassDimension() && playerIn.hasPermissions(4)) {
+			return;
+		}
 		ItemStack itemstack = playerIn.getItemInHand(handIn);
 		if(Services.PLATFORM.isEnderEyeEnabled()) {
 			Constants.LOG.debug("Someone tried to use ender eye at {}", playerIn.position());

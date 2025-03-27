@@ -12,14 +12,14 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventCore {
 	@SubscribeEvent
-	public void onNetherPortal(BlockEvent.PortalSpawnEvent e) {
+	static void onNetherPortal(BlockEvent.PortalSpawnEvent e) {
 		if (Services.PLATFORM.isNetherEnabled()) {
 			return;
 		}e.setCanceled(true);
 	}
 
 	@SubscribeEvent
-	public void onTeleport(EntityTravelToDimensionEvent event) {
+	static void onTeleport(EntityTravelToDimensionEvent event) {
 		if (Config.CONFIG.shouldOPBypass.get() && event.getEntity().hasPermissions(4)) {
 			return;
 		}
