@@ -45,4 +45,9 @@ public class FabricPlatformHelper implements IPlatformHelper {
 	public boolean shouldOPsBypassDimension() {
 		return Antiportals.CONFIG.shouldOPBypass();
 	}
+
+	@Override
+	public boolean isPortalCreationDisabled() {
+		return Antiportals.CONFIG.disablePortalCreation();
+	}
 }

@@ -15,19 +15,15 @@ import java.util.List;
 @Config(name = "antiportals-config", wrapperName = "AntiPortalsConfig")
 public class ConfigModel {
 	public boolean antiNether = true;
-	public boolean antiNetherPortal = false;
 	public boolean antiEnd = true;
 	public boolean antiEye = false;
 	public List<String> blockedDimensions = Arrays.asList("example:dimension");
 	public boolean shouldOPBypass = false;
-	public boolean disableEndRemasteredEye = false;
+
+	public boolean disablePortalCreation = false;
 
 	public boolean isAntiNether() {
 		return antiNether;
-	}
-
-	public boolean isAntiNetherPortal() {
-		return antiNetherPortal;
 	}
 
 	public boolean isAntiEnd() {
@@ -46,7 +42,7 @@ public class ConfigModel {
 		return shouldOPBypass;
 	}
 
-	public boolean isDisableEndRemasteredEye() {
-		return disableEndRemasteredEye;
+	public boolean isDisablePortalCreation() {
+		return disablePortalCreation;
 	}
 }

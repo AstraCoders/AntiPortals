@@ -13,6 +13,7 @@ public interface ISettings {
 	boolean isNetherEnabled();
 	boolean isDimensionBlocked(String dimension);
 	boolean shouldOPsBypassDimension();
+	boolean isPortalCreationDisabled();
 
 	default boolean isDimensionBlocked(ResourceKey<Level> dimension) {
 		return isDimensionBlocked(dimension.location().toString());
