@@ -8,9 +8,9 @@ import net.minecraft.world.level.Level;
  */
 public interface ISettings {
 
-	boolean isEndEnabled();
-	boolean isEnderEyeEnabled();
-	boolean isNetherEnabled();
+	boolean isEndDisabled();
+	boolean isEnderEyeDisabled();
+	boolean isNetherDisabled();
 	boolean isDimensionBlocked(String dimension);
 	boolean shouldOPsBypassDimension();
 	boolean isPortalCreationDisabled();

@@ -23,17 +23,17 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 	}
 
 	@Override
-	public boolean isEndEnabled() {
+	public boolean isEndDisabled() {
 		return Config.CONFIG.antiEnd.get();
 	}
 
 	@Override
-	public boolean isEnderEyeEnabled() {
+	public boolean isEnderEyeDisabled() {
 		return Config.CONFIG.antiEye.get();
 	}
 
 	@Override
-	public boolean isNetherEnabled() {
+	public boolean isNetherDisabled() {
 		return Config.CONFIG.antiNether.get();
 	}
 

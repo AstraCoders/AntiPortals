@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 public class EventCore {
 	@SubscribeEvent
 	static void onNetherPortal(BlockEvent.PortalSpawnEvent e) {
-		if (Services.PLATFORM.isNetherEnabled()) {
+		if (!Services.PLATFORM.isNetherDisabled()) {
 			return;
 		}
 		e.setCanceled(true);

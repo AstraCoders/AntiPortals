@@ -13,9 +13,10 @@ import net.minecraftforge.fml.common.Mod;
 public class EventCore {
 	@SubscribeEvent
 	static void onNetherPortal(BlockEvent.PortalSpawnEvent e) {
-		if (Services.PLATFORM.isNetherEnabled()) {
+		if (!Services.PLATFORM.isNetherDisabled()) {
 			return;
-		}e.setCanceled(true);
+		}
+		e.setCanceled(true);
 	}
 
 	@SubscribeEvent

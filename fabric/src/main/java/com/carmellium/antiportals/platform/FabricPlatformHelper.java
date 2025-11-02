@@ -22,17 +22,17 @@ public class FabricPlatformHelper implements IPlatformHelper {
 	}
 
 	@Override
-	public boolean isEndEnabled() {
+	public boolean isEndDisabled() {
 		return Antiportals.CONFIG.antiEnd();
 	}
 
 	@Override
-	public boolean isEnderEyeEnabled() {
+	public boolean isEnderEyeDisabled() {
 		return Antiportals.CONFIG.antiEye();
 	}
 
 	@Override
-	public boolean isNetherEnabled() {
+	public boolean isNetherDisabled() {
 		return Antiportals.CONFIG.antiNether();
 	}
 

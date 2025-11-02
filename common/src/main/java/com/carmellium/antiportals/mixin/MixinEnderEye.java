@@ -26,7 +26,7 @@ public abstract class MixinEnderEye {
 		if (Services.PLATFORM.shouldOPsBypassDimension() && context.getPlayer().hasPermissions(4)) {
 			return;
 		}
-		if(Services.PLATFORM.isEndEnabled()) {
+		if(Services.PLATFORM.isEndDisabled()) {
 			Constants.LOG.debug("Someone tried to create end portal at {}", context.getClickedPos());
 			cir.setReturnValue(InteractionResult.PASS);
 		}
@@ -37,7 +37,7 @@ public abstract class MixinEnderEye {
 			return;
 		}
 		ItemStack itemstack = playerIn.getItemInHand(handIn);
-		if(Services.PLATFORM.isEnderEyeEnabled()) {
+		if(Services.PLATFORM.isEnderEyeDisabled()) {
 			Constants.LOG.debug("Someone tried to use ender eye at {}", playerIn.position());
 			cir.setReturnValue(InteractionResultHolder.pass(itemstack));
 		}
