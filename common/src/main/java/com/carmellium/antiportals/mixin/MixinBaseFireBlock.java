@@ -16,7 +16,7 @@ import java.util.Optional;
 public class MixinBaseFireBlock {
 	@Redirect(method = "onPlace", at = @At(value = "INVOKE", target = "Ljava/util/Optional;isPresent()Z"))
 	public boolean onPlaceRedirect(Optional<PortalShape> instance) {
-		if (!Services.PLATFORM.isNetherDisabled()) {
+		if (Services.PLATFORM.isPortalCreationDisabled() || Services.PLATFORM.isNetherDisabled()) {
 			return false;
 		}
 		return instance.isPresent();

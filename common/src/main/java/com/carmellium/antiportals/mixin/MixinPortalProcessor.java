@@ -4,6 +4,7 @@ import com.carmellium.antiportals.platform.Services;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PortalProcessor;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -23,8 +24,32 @@ public abstract class MixinPortalProcessor {
 	@Inject(method = "processPortalTeleportation", at = @At("HEAD"), cancellable = true)
 	private void processPortalTeleportation(ServerLevel pLevel, Entity pEntity, boolean pCanChangeDimensions, CallbackInfoReturnable<Boolean> cir) {
 		var newLevel = getPortalDestination(pLevel, pEntity);
-		if (Services.PLATFORM.isDimensionBlocked(newLevel.newLevel().dimension())) {
-  			cir.setReturnValue(false);
+		if (newLevel == null) {
+			return;
+		}
+
+		// Check if OPs should bypass
+		if (Services.PLATFORM.shouldOPsBypassDimension() && pEntity.hasPermissions(4)) {
+			return;
+		}
+
+		var dimension = newLevel.newLevel().dimension();
+
+		// Check if this specific dimension is in the blocked list
+		if (Services.PLATFORM.isDimensionBlocked(dimension)) {
+			cir.setReturnValue(false);
+			return;
+		}
+
+		// Check if Nether is disabled and target is the Nether
+		if (Services.PLATFORM.isNetherDisabled() && dimension.equals(Level.NETHER)) {
+			cir.setReturnValue(false);
+			return;
+		}
+
+		// Check if End is disabled and target is the End
+		if (Services.PLATFORM.isEndDisabled() && dimension.equals(Level.END)) {
+			cir.setReturnValue(false);
 		}
 	}
 }
