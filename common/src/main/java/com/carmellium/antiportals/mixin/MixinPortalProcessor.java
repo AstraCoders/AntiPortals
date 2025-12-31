@@ -23,8 +23,8 @@ public abstract class MixinPortalProcessor {
 
 	@Inject(method = "processPortalTeleportation", at = @At("HEAD"), cancellable = true)
 	private void processPortalTeleportation(ServerLevel pLevel, Entity pEntity, boolean pCanChangeDimensions, CallbackInfoReturnable<Boolean> cir) {
-		var newLevel = getPortalDestination(pLevel, pEntity);
-		if (newLevel == null) {
+		var destination = getPortalDestination(pLevel, pEntity);
+		if (destination == null || destination.newLevel() == null) {
 			return;
 		}
 
@@ -33,7 +33,7 @@ public abstract class MixinPortalProcessor {
 			return;
 		}
 
-		var dimension = newLevel.newLevel().dimension();
+		var dimension = destination.newLevel().dimension();
 
 		// Check if this specific dimension is in the blocked list
 		if (Services.PLATFORM.isDimensionBlocked(dimension)) {
