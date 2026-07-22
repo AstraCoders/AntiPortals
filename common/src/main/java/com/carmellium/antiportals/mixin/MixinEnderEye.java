@@ -2,13 +2,11 @@ package com.carmellium.antiportals.mixin;
 
 import com.carmellium.antiportals.Constants;
 import com.carmellium.antiportals.platform.Services;
-import net.minecraft.client.Minecraft;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.EnderEyeItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,7 +21,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MixinEnderEye {
 	@Inject(method = "useOn", at = @At(value = "HEAD", remap = false), cancellable = true)
 	public void onItemUse(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
-		if (Services.PLATFORM.shouldOPsBypassDimension() && context.getPlayer().hasPermissions(4)) {
+		Player player = context.getPlayer();
+		if (Services.PLATFORM.shouldOPsBypassDimension() && player != null && player.permissions().hasPermission(Permissions.COMMANDS_OWNER)) {
 			return;
 		}
 		if(Services.PLATFORM.isEndDisabled()) {
@@ -32,14 +31,13 @@ public abstract class MixinEnderEye {
 		}
 	}
 	@Inject(method = "use", at = @At(value = "HEAD", remap = false), cancellable = true)
-	public void onItemUse(Level worldIn, Player playerIn, InteractionHand handIn, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
-		if (Services.PLATFORM.shouldOPsBypassDimension() && playerIn.hasPermissions(4)) {
+	public void onItemUse(Level worldIn, Player playerIn, InteractionHand handIn, CallbackInfoReturnable<InteractionResult> cir) {
+		if (Services.PLATFORM.shouldOPsBypassDimension() && playerIn.permissions().hasPermission(Permissions.COMMANDS_OWNER)) {
 			return;
 		}
-		ItemStack itemstack = playerIn.getItemInHand(handIn);
 		if(Services.PLATFORM.isEnderEyeDisabled()) {
 			Constants.LOG.debug("Someone tried to use ender eye at {}", playerIn.position());
-			cir.setReturnValue(InteractionResultHolder.pass(itemstack));
+			cir.setReturnValue(InteractionResult.PASS);
 		}
 	}
 }

@@ -30,12 +30,7 @@ task genChangelog() {
 rootProject.ext.mod_changelog = rootDir.toPath().resolve('CHANGELOG.md').toFile().text
 
 def getExecOutput(commands) {
-    def out = new ByteArrayOutputStream()
-
-    exec {
+    return providers.exec {
         commandLine commands
-        standardOutput out
-    }
-
-    return out.toString().trim()
+    }.standardOutput.asText.get().trim()
 }

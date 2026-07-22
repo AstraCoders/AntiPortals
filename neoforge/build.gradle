@@ -1,6 +1,8 @@
 plugins {
     id 'multiloader-loader'
     id 'net.neoforged.moddev'
+    id 'net.darkhax.curseforgegradle'
+    id 'com.modrinth.minotaur'
 }
 
 neoForge {
@@ -8,11 +10,7 @@ neoForge {
     // Automatically enable neoforge AccessTransformers if the file exists
     def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
-        accessTransformers.add(at.absolutePath)
-    }
-    parchment {
-        minecraftVersion = parchment_minecraft
-        mappingsVersion = parchment_version
+        accessTransformers.from(at.absolutePath)
     }
     runs {
         configureEach {
@@ -23,7 +21,7 @@ neoForge {
             client()
         }
         data {
-            data()
+            clientData()
         }
         server {
             server()
@@ -36,12 +34,25 @@ neoForge {
     }
 }
 
+repositories {
+    maven {
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+}
+
 dependencies {
+    implementation "curse.maven:fusion-connected-textures-854949:7358526"
+    implementation "curse.maven:ccore-573646:6655140"
+    implementation "curse.maven:nexus-dimension-1286666:6869795"
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
     dependsOn(tasks.jar)
+    group = "publishing"
     apiToken = secrets.curseforgeKey
     def mainFile = upload(curseforge_project_id, jar)
     mainFile.releaseType = "release"

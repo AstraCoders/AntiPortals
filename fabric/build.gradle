@@ -1,9 +1,12 @@
 plugins {
     id 'multiloader-loader'
-    id 'fabric-loom'
+    id 'net.fabricmc.fabric-loom'
+    id 'net.darkhax.curseforgegradle'
+    id 'com.modrinth.minotaur'
 }
 repositories {
     maven { url 'https://maven.wispforest.io' }
+    maven { url 'https://jitpack.io' }
     maven {
         name = "Terraformers"
         url = "https://maven.terraformersmc.com/"
@@ -12,14 +15,10 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
-    }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
-    modImplementation "io.wispforest:owo-lib:${project.owo_version}"
+    implementation "io.wispforest:owo-lib:${project.owo_version}"
     // only if you plan to use owo-config
     annotationProcessor "io.wispforest:owo-lib:${project.owo_version}"
 
@@ -28,16 +27,12 @@ dependencies {
     include "io.wispforest:owo-sentinel:${project.owo_version}"
 
 
-    modRuntimeOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
 }
 
 loom {
     def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
     if (aw.exists()) {
         accessWidenerPath.set(aw)
-    }
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
     }
     runs {
         client {
@@ -62,6 +57,7 @@ jar {
 
 tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
     dependsOn(tasks.jar)
+    group = "publishing"
     apiToken = secrets.curseforgeKey
     def mainFile = upload(curseforge_project_id, jar)
     mainFile.releaseType = "release"

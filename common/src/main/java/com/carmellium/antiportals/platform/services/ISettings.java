@@ -16,6 +16,6 @@ public interface ISettings {
 	boolean isPortalCreationDisabled();
 
 	default boolean isDimensionBlocked(ResourceKey<Level> dimension) {
-		return isDimensionBlocked(dimension.location().toString());
+		return isDimensionBlocked(dimension.identifier().toString());
 	}
 }

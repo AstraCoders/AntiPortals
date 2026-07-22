@@ -2,10 +2,12 @@ package com.carmellium.antiportals.mixin;
 
 import com.carmellium.antiportals.platform.Services;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PortalProcessor;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.portal.TeleportTransition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PortalProcessor.class)
 public abstract class MixinPortalProcessor {
 	@Shadow
-	public abstract DimensionTransition getPortalDestination(ServerLevel pLevel, Entity pEntity);
+	public abstract TeleportTransition getPortalDestination(ServerLevel pLevel, Entity pEntity);
 
 	@Inject(method = "processPortalTeleportation", at = @At("HEAD"), cancellable = true)
 	private void processPortalTeleportation(ServerLevel pLevel, Entity pEntity, boolean pCanChangeDimensions, CallbackInfoReturnable<Boolean> cir) {
@@ -29,7 +31,9 @@ public abstract class MixinPortalProcessor {
 		}
 
 		// Check if OPs should bypass
-		if (Services.PLATFORM.shouldOPsBypassDimension() && pEntity.hasPermissions(4)) {
+		if (Services.PLATFORM.shouldOPsBypassDimension()
+				&& pEntity instanceof Player player
+				&& player.permissions().hasPermission(Permissions.COMMANDS_OWNER)) {
 			return;
 		}
 

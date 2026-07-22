@@ -1,9 +1,11 @@
 package com.carmellium.antiportals;
 
 import com.carmellium.antiportals.platform.Services;
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /*
@@ -12,21 +14,17 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventCore {
 	@SubscribeEvent
-	static void onNetherPortal(BlockEvent.PortalSpawnEvent e) {
-		if (!Services.PLATFORM.isNetherDisabled()) {
-			return;
-		}
-		e.setCanceled(true);
+	static boolean onNetherPortal(BlockEvent.PortalSpawnEvent e) {
+		return Services.PLATFORM.isNetherDisabled();
 	}
 
 	@SubscribeEvent
-	static void onTeleport(EntityTravelToDimensionEvent event) {
-		if (Config.CONFIG.shouldOPBypass.get() && event.getEntity().hasPermissions(4)) {
-			return;
+	static boolean onTeleport(EntityTravelToDimensionEvent event) {
+		if (Config.CONFIG.shouldOPBypass.get()
+				&& event.getEntity() instanceof Player player
+				&& player.permissions().hasPermission(Permissions.COMMANDS_OWNER)) {
+			return false;
 		}
-		if (!Config.CONFIG.blockedDimensions.get().contains(event.getDimension().location().toString())) {
-			return;
-		}
-		event.setCanceled(true);
+		return Config.CONFIG.blockedDimensions.get().contains(event.getDimension().identifier().toString());
 	}
 }
