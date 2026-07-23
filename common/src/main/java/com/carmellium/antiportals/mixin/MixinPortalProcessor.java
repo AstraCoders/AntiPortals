@@ -2,11 +2,8 @@ package com.carmellium.antiportals.mixin;
 
 import com.carmellium.antiportals.platform.Services;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PortalProcessor;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.TeleportTransition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -31,28 +28,13 @@ public abstract class MixinPortalProcessor {
 		}
 
 		// Check if OPs should bypass
-		if (Services.PLATFORM.shouldOPsBypassDimension()
-				&& pEntity instanceof Player player
-				&& player.permissions().hasPermission(Permissions.COMMANDS_OWNER)) {
+		if (Services.PLATFORM.shouldBypass(pEntity)) {
 			return;
 		}
 
 		var dimension = destination.newLevel().dimension();
 
-		// Check if this specific dimension is in the blocked list
-		if (Services.PLATFORM.isDimensionBlocked(dimension)) {
-			cir.setReturnValue(false);
-			return;
-		}
-
-		// Check if Nether is disabled and target is the Nether
-		if (Services.PLATFORM.isNetherDisabled() && dimension.equals(Level.NETHER)) {
-			cir.setReturnValue(false);
-			return;
-		}
-
-		// Check if End is disabled and target is the End
-		if (Services.PLATFORM.isEndDisabled() && dimension.equals(Level.END)) {
+		if (Services.PLATFORM.isTeleportationDisabled(dimension)) {
 			cir.setReturnValue(false);
 		}
 	}

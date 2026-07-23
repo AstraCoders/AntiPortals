@@ -13,7 +13,9 @@ public class MixinServerPlayer {
 
 	@Inject(method = "teleport", at = @At("HEAD"), cancellable = true)
 	private void init(TeleportTransition transition, CallbackInfoReturnable<ServerPlayer> cir) {
-		if (Services.PLATFORM.isDimensionBlocked(transition.newLevel().dimension())) {
+		ServerPlayer player = (ServerPlayer) (Object) this;
+		if (!Services.PLATFORM.shouldBypass(player)
+				&& Services.PLATFORM.isTeleportationDisabled(transition.newLevel().dimension())) {
 			cir.setReturnValue(null);
 		}
 	}

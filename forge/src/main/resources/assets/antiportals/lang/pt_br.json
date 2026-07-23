@@ -1,0 +1,30 @@
+{
+  "antiportals.configuration.title": "Configurações do AntiPortals",
+  "antiportals.configuration.nether": "Nether",
+  "antiportals.configuration.nether.tooltip": "Configure as restrições de portais e teletransporte do Nether.",
+  "antiportals.configuration.nether.enabled": "Ativar proteção do Nether",
+  "antiportals.configuration.nether.enabled.tooltip": "Controle principal de todas as restrições específicas do Nether.",
+  "antiportals.configuration.nether.teleport": "Impedir teletransporte ao Nether",
+  "antiportals.configuration.nether.teleport.tooltip": "Impede que jogadores se teletransportem para o Nether.",
+  "antiportals.configuration.nether.create_portal": "Impedir criação de portais do Nether",
+  "antiportals.configuration.nether.create_portal.tooltip": "Impede a criação de novos portais do Nether.",
+
+  "antiportals.configuration.end": "End",
+  "antiportals.configuration.end.tooltip": "Configure as restrições do portal do End, teletransporte e Olho do End.",
+  "antiportals.configuration.end.enabled": "Ativar proteção do End",
+  "antiportals.configuration.end.enabled.tooltip": "Controle principal de todas as restrições específicas do End.",
+  "antiportals.configuration.end.teleport": "Impedir teletransporte ao End",
+  "antiportals.configuration.end.teleport.tooltip": "Impede que jogadores se teletransportem para o End.",
+  "antiportals.configuration.end.create_portal": "Impedir ativação do portal do End",
+  "antiportals.configuration.end.create_portal.tooltip": "Impede que jogadores ativem portais do End.",
+  "antiportals.configuration.end.disable_ender_eye": "Desativar lançamento do Olho do End",
+  "antiportals.configuration.end.disable_ender_eye.tooltip": "Impede que jogadores lancem Olhos do End para localizar fortalezas.",
+
+  "antiportals.configuration.general": "Geral",
+  "antiportals.configuration.general.tooltip": "Configure as restrições compartilhadas por todas as dimensões.",
+  "antiportals.configuration.general.should_op_bypass": "Permitir que operadores ignorem as restrições",
+  "antiportals.configuration.general.should_op_bypass.tooltip": "Permite que operadores do servidor ignorem as restrições do AntiPortals.",
+  "antiportals.configuration.general.disabled_dimensions": "Dimensões desativadas",
+  "antiportals.configuration.general.disabled_dimensions.tooltip": "Identificadores de dimensões separados por vírgulas para as quais jogadores não podem se teletransportar.",
+  "antiportals.configuration.general.disabled_dimensions.hint": "minecraft:the_nether, exemplo:dimensao"
+}

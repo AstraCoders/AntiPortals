@@ -2,7 +2,6 @@ package com.carmellium.antiportals.mixin;
 
 import com.carmellium.antiportals.Constants;
 import com.carmellium.antiportals.platform.Services;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -22,20 +21,20 @@ public abstract class MixinEnderEye {
 	@Inject(method = "useOn", at = @At(value = "HEAD", remap = false), cancellable = true)
 	public void onItemUse(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
 		Player player = context.getPlayer();
-		if (Services.PLATFORM.shouldOPsBypassDimension() && player != null && player.permissions().hasPermission(Permissions.COMMANDS_OWNER)) {
+		if (player != null && Services.PLATFORM.shouldBypass(player)) {
 			return;
 		}
-		if(Services.PLATFORM.isEndDisabled()) {
+		if (Services.PLATFORM.isEndEnabled() && Services.PLATFORM.isEndPortalCreationDisabled()) {
 			Constants.LOG.debug("Someone tried to create end portal at {}", context.getClickedPos());
 			cir.setReturnValue(InteractionResult.PASS);
 		}
 	}
 	@Inject(method = "use", at = @At(value = "HEAD", remap = false), cancellable = true)
 	public void onItemUse(Level worldIn, Player playerIn, InteractionHand handIn, CallbackInfoReturnable<InteractionResult> cir) {
-		if (Services.PLATFORM.shouldOPsBypassDimension() && playerIn.permissions().hasPermission(Permissions.COMMANDS_OWNER)) {
+		if (Services.PLATFORM.shouldBypass(playerIn)) {
 			return;
 		}
-		if(Services.PLATFORM.isEnderEyeDisabled()) {
+		if (Services.PLATFORM.isEndEnabled() && Services.PLATFORM.isEnderEyeDisabled()) {
 			Constants.LOG.debug("Someone tried to use ender eye at {}", playerIn.position());
 			cir.setReturnValue(InteractionResult.PASS);
 		}

@@ -23,32 +23,47 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 	}
 
 	@Override
-	public boolean isEndDisabled() {
-		return Config.CONFIG.antiEnd.get();
+	public boolean isEndEnabled() {
+		return Config.CONFIG.endEnabled.get();
+	}
+
+	@Override
+	public boolean isEndTeleportDisabled() {
+		return Config.CONFIG.endTeleport.get();
+	}
+
+	@Override
+	public boolean isEndPortalCreationDisabled() {
+		return Config.CONFIG.endCreatePortal.get();
 	}
 
 	@Override
 	public boolean isEnderEyeDisabled() {
-		return Config.CONFIG.antiEye.get();
+		return Config.CONFIG.disableEnderEye.get();
 	}
 
 	@Override
-	public boolean isNetherDisabled() {
-		return Config.CONFIG.antiNether.get();
+	public boolean isNetherEnabled() {
+		return Config.CONFIG.netherEnabled.get();
+	}
+
+	@Override
+	public boolean isNetherTeleportDisabled() {
+		return Config.CONFIG.netherTeleport.get();
+	}
+
+	@Override
+	public boolean isNetherPortalCreationDisabled() {
+		return Config.CONFIG.netherCreatePortal.get();
 	}
 
 	@Override
 	public boolean isDimensionBlocked(String dimension) {
-		return Config.CONFIG.blockedDimensions.get().contains(dimension);
+		return Config.CONFIG.disabledDimensions.get().contains(dimension);
 	}
 
 	@Override
 	public boolean shouldOPsBypassDimension() {
 		return Config.CONFIG.shouldOPBypass.get();
-	}
-
-	@Override
-	public boolean isPortalCreationDisabled() {
-		return Config.CONFIG.disablePortalCreation.get();
 	}
 }

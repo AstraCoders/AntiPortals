@@ -5,8 +5,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.minecraft.server.permissions.Permissions;
-import net.minecraft.world.entity.player.Player;
 
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 3/26/25
@@ -15,7 +13,7 @@ import net.minecraft.world.entity.player.Player;
 public class EventCore {
 	@SubscribeEvent
 	static void onNetherPortal(BlockEvent.PortalSpawnEvent e) {
-		if (!Services.PLATFORM.isNetherDisabled()) {
+		if (!Services.PLATFORM.isNetherEnabled() || !Services.PLATFORM.isNetherPortalCreationDisabled()) {
 			return;
 		}
 		e.setCanceled(true);
@@ -23,12 +21,10 @@ public class EventCore {
 
 	@SubscribeEvent
 	static void onTeleport(EntityTravelToDimensionEvent event) {
-		if (Config.CONFIG.shouldOPBypass.get()
-				&& event.getEntity() instanceof Player player
-				&& player.permissions().hasPermission(Permissions.COMMANDS_OWNER)) {
+		if (Services.PLATFORM.shouldBypass(event.getEntity())) {
 			return;
 		}
-		if (!Config.CONFIG.blockedDimensions.get().contains(event.getDimension().identifier().toString())) {
+		if (!Services.PLATFORM.isTeleportationDisabled(event.getDimension())) {
 			return;
 		}
 		event.setCanceled(true);

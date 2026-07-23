@@ -1,3 +1,3 @@
 ## Changelog
 
-- fix: attempt to fix incompatibilities with Nexus Dimensions
+- feat: update multiloader project to Minecraft 26.1.2

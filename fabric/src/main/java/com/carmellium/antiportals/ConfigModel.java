@@ -1,11 +1,11 @@
 package com.carmellium.antiportals;
 
-import io.wispforest.owo.config.Option;
+import io.wispforest.endec.annotations.Comment;
 import io.wispforest.owo.config.annotation.Config;
 import io.wispforest.owo.config.annotation.Modmenu;
-import io.wispforest.owo.config.annotation.Sync;
+import io.wispforest.owo.config.annotation.Nest;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
 /*
@@ -14,35 +14,29 @@ import java.util.List;
 @Modmenu(modId = Constants.MOD_ID)
 @Config(name = "antiportals-config", wrapperName = "AntiPortalsConfig")
 public class ConfigModel {
-	public boolean antiNether = true;
-	public boolean antiEnd = true;
-	public boolean antiEye = false;
-	public List<String> blockedDimensions = Arrays.asList("example:dimension");
-	public boolean shouldOPBypass = false;
+	@Nest
+	public Nether nether = new Nether();
+	@Nest
+	public End end = new End();
+	@Nest
+	public General general = new General();
 
-	public boolean disablePortalCreation = false;
-
-	public boolean isAntiNether() {
-		return antiNether;
+	public static class Nether {
+		public boolean enabled = false;
+		public boolean teleport = false;
+		public boolean create_portal = true;
 	}
 
-	public boolean isAntiEnd() {
-		return antiEnd;
+	public static class End {
+		public boolean enabled = true;
+		public boolean teleport = false;
+		public boolean create_portal = true;
+		public boolean disable_ender_eye = false;
 	}
 
-	public boolean isAntiEye() {
-		return antiEye;
-	}
-
-	public List<String> getBlockedDimensions() {
-		return blockedDimensions;
-	}
-
-	public boolean isShouldOPBypass() {
-		return shouldOPBypass;
-	}
-
-	public boolean isDisablePortalCreation() {
-		return disablePortalCreation;
+	public static class General {
+		public boolean should_op_bypass = true;
+		@Comment(comment = "Disable teleportation to the following dimensions")
+		public List<String> disabled_dimensions = new ArrayList<>();
 	}
 }

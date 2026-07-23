@@ -44,9 +44,6 @@ repositories {
 }
 
 dependencies {
-    implementation "curse.maven:fusion-connected-textures-854949:7358526"
-    implementation "curse.maven:ccore-573646:6655140"
-    implementation "curse.maven:nexus-dimension-1286666:6869795"
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }

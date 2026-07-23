@@ -1,0 +1,29 @@
+{
+  "antiportals.configuration.title": "AntiPortals Configuration",
+  "antiportals.configuration.nether": "Nether",
+  "antiportals.configuration.nether.tooltip": "Configure Nether portal and teleportation restrictions.",
+  "antiportals.configuration.nether.enabled": "Enable Nether protection",
+  "antiportals.configuration.nether.enabled.tooltip": "Master switch for all Nether-specific restrictions.",
+  "antiportals.configuration.nether.teleport": "Prevent Nether teleportation",
+  "antiportals.configuration.nether.teleport.tooltip": "Prevents players from teleporting to the Nether.",
+  "antiportals.configuration.nether.create_portal": "Prevent Nether portal creation",
+  "antiportals.configuration.nether.create_portal.tooltip": "Prevents new Nether portals from being created.",
+
+  "antiportals.configuration.end": "The End",
+  "antiportals.configuration.end.tooltip": "Configure End portal, teleportation, and Ender Eye restrictions.",
+  "antiportals.configuration.end.enabled": "Enable End protection",
+  "antiportals.configuration.end.enabled.tooltip": "Master switch for all End-specific restrictions.",
+  "antiportals.configuration.end.teleport": "Prevent End teleportation",
+  "antiportals.configuration.end.teleport.tooltip": "Prevents players from teleporting to the End.",
+  "antiportals.configuration.end.create_portal": "Prevent End portal activation",
+  "antiportals.configuration.end.create_portal.tooltip": "Prevents players from activating End portals.",
+  "antiportals.configuration.end.disable_ender_eye": "Disable Ender Eye throwing",
+  "antiportals.configuration.end.disable_ender_eye.tooltip": "Prevents players from throwing Eyes of Ender to locate strongholds.",
+
+  "antiportals.configuration.general": "General",
+  "antiportals.configuration.general.tooltip": "Configure restrictions shared by every dimension.",
+  "antiportals.configuration.general.should_op_bypass": "Allow operator bypass",
+  "antiportals.configuration.general.should_op_bypass.tooltip": "Allows server operators to bypass AntiPortals restrictions.",
+  "antiportals.configuration.general.disabled_dimensions": "Disabled dimensions",
+  "antiportals.configuration.general.disabled_dimensions.tooltip": "Dimension identifiers that players must not teleport to."
+}

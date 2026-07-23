@@ -13,7 +13,9 @@ public class MixinEntity {
 
 	@Inject(method = "teleport", at = @At("HEAD"), cancellable = true)
 	private void init(TeleportTransition transition, CallbackInfoReturnable<Entity> cir) {
-		if (Services.PLATFORM.isDimensionBlocked(transition.newLevel().dimension())) {
+		Entity entity = (Entity) (Object) this;
+		if (!Services.PLATFORM.shouldBypass(entity)
+				&& Services.PLATFORM.isTeleportationDisabled(transition.newLevel().dimension())) {
 			cir.setReturnValue(null);
 		}
 	}
