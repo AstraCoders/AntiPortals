@@ -38,7 +38,7 @@ dependencies {
     // include this if you don't want force your users to install owo
     // sentinel will warn them and give the option to download it automatically
     include "io.wispforest:owo-sentinel:${project.owo_version}"
-    implementation "maven.modrinth:mOgUt4GM:3rsoV1bk"
+    implementation "maven.modrinth:mOgUt4GM:njXb639R"
 }
 
 loom {

@@ -68,7 +68,7 @@ public final class AntiPortalsConfigScreen extends OptionsSubScreen {
 				key,
 				OptionInstance.cachedConstantTooltip(Component.translatable(key + ".tooltip")),
 				initialValue,
-				setter
+				setter::accept
 		);
 	}
 
