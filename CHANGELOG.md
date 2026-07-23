@@ -1,3 +1,3 @@
 ## Changelog
 
-- feat: update multiloader project to Minecraft 26.1.2
+- feat: add Minecraft 26.1 support
