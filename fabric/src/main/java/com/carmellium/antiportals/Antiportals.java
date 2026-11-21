@@ -1,11 +1,10 @@
 package com.carmellium.antiportals;
 
-import com.carmellium.antiportals.AntiPortalsConfig;
+import me.shedaniel.autoconfig.AutoConfig;
+import me.shedaniel.autoconfig.serializer.JanksonConfigSerializer;
 import net.fabricmc.api.ModInitializer;
 
 public class Antiportals implements ModInitializer {
-
-	public static final AntiPortalsConfig CONFIG = AntiPortalsConfig.createAndLoad();
 
 	@Override
 	public void onInitialize() {
@@ -16,6 +15,7 @@ public class Antiportals implements ModInitializer {
 
 		// Use Fabric to bootstrap the Common mod.
 		Constants.LOG.info("Hello Fabric world!");
+		AutoConfig.register(ConfigModel.class, JanksonConfigSerializer::new);
 		CommonClass.init();
 	}
 }

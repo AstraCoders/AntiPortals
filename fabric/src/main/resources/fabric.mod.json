@@ -17,7 +17,8 @@
 	"entrypoints": {
 		"main": [
 			"com.carmellium.antiportals.Antiportals"
-		]
+		],
+		"modmenu": ["com.carmellium.antiportals.AntiportalsModMenu"]
 	},
 	"mixins": [
 		"${mod_id}.mixins.json",
@@ -26,10 +27,11 @@
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
 		"fabric-api": "*",
+		"cloth-config": ">=26.3.158",
 		"minecraft": "${minecraft_version}",
 		"java": ">=${java_version}"
 	},
 	"suggests": {
-		"another-mod": "*"
+		"modmenu": "*"
 	}
 }

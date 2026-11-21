@@ -1,9 +1,8 @@
 package com.carmellium.antiportals;
 
-import io.wispforest.endec.annotations.Comment;
-import io.wispforest.owo.config.annotation.Config;
-import io.wispforest.owo.config.annotation.Modmenu;
-import io.wispforest.owo.config.annotation.Nest;
+import me.shedaniel.autoconfig.ConfigData;
+import me.shedaniel.autoconfig.annotation.Config;
+import me.shedaniel.autoconfig.annotation.ConfigEntry;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,32 +10,39 @@ import java.util.List;
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 3/26/25
  */
-@Modmenu(modId = Constants.MOD_ID)
-@Config(name = "antiportals-config", wrapperName = "AntiPortalsConfig")
-public class ConfigModel {
-	@Nest
+@Config(name = "antiportals-config")
+public class ConfigModel implements ConfigData {
+	@ConfigEntry.Gui.CollapsibleObject
 	public Nether nether = new Nether();
-	@Nest
+	@ConfigEntry.Gui.CollapsibleObject
 	public End end = new End();
-	@Nest
+	@ConfigEntry.Gui.CollapsibleObject
 	public General general = new General();
 
 	public static class Nether {
+		@ConfigEntry.Gui.Tooltip
 		public boolean enabled = false;
+		@ConfigEntry.Gui.Tooltip
 		public boolean teleport = false;
+		@ConfigEntry.Gui.Tooltip
 		public boolean create_portal = true;
 	}
 
 	public static class End {
+		@ConfigEntry.Gui.Tooltip
 		public boolean enabled = true;
+		@ConfigEntry.Gui.Tooltip
 		public boolean teleport = false;
+		@ConfigEntry.Gui.Tooltip
 		public boolean create_portal = true;
+		@ConfigEntry.Gui.Tooltip
 		public boolean disable_ender_eye = false;
 	}
 
 	public static class General {
+		@ConfigEntry.Gui.Tooltip
 		public boolean should_op_bypass = true;
-		@Comment(comment = "Disable teleportation to the following dimensions")
+		@ConfigEntry.Gui.Tooltip
 		public List<String> disabled_dimensions = new ArrayList<>();
 	}
 }
